@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doce Encanto Bolos | Catálogo Digital</title>
+  <style>
+    :root {
+      --bg: #171114;
+      --card: #24191f;
+      --card-elev: #2f2028;
+      --primary: #db2777;
+      --primary-hover: #be185d;
+      --accent: #f9a8d4;
+      --gold: #fbbf24;
+      --text: #fdf2f8;
+      --muted: #d1b8c5;
+      --border: #3d2a34;
+      --whatsapp: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #3b1729 0%, var(--bg) 55%);
+      color: var(--text);
+      padding-bottom: 96px;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 44px 16px 34px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(219, 39, 119, 0.18), rgba(23, 17, 20, 0.92));
+    }
+
+    header h1 {
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    header p {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .badge-info {
+      display: inline-block;
+      margin-top: 14px;
+      background: rgba(249, 168, 212, 0.14);
+      border: 1px solid rgba(249, 168, 212, 0.45);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.2s, background 0.2s, border-color 0.2s;
+    }
+
+    .filter-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(28px) scale(0.98);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s;
+    }
+
+    .card.visivel {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .card.visivel:hover {
+      transform: translateY(-4px) scale(1);
+      border-color: rgba(249, 168, 212, 0.55);
+    }
+
+    .card-media {
+      position: relative;
+      height: 165px;
+      background: var(--card-elev);
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--gold);
+      color: #171114;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .btn-add {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-add:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-add:active {
+      transform: scale(0.97);
+    }
+
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(18, 12, 16, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      color: #ffffff;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.5);
+      z-index: 100;
+    }
+
+    .cart-info {
+      font-size: 0.92rem;
+    }
+
+    .cart-info strong {
+      color: var(--gold);
+      font-size: 1.06rem;
+    }
+
+    .cart-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-clear {
+      background: transparent;
+      border: 1px solid #523b47;
+      color: #f3e8ee;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-whatsapp:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Doce Encanto Bolos</h1>
+    <p>Bolos caseiros, vulcão, recheados e fatias com encomenda rápida pelo WhatsApp</p>
+    <span class="badge-info">Role a página, escolha seus bolos e envie o pedido pelo WhatsApp</span>
+  </header>
+
+  <main class="container">
+    <div class="filters">
+      <button class="filter-btn active" onclick="filtrar('todos', this)">Tudo</button>
+      <button class="filter-btn" onclick="filtrar('caseiros', this)">Caseiros</button>
+      <button class="filter-btn" onclick="filtrar('recheados', this)">Recheados &amp; Vulcão</button>
+      <button class="filter-btn" onclick="filtrar('fatias', this)">Fatias &amp; Doces</button>
+    </div>
+
+    <section class="grid" id="catalogo"></section>
+
+    <footer>
+      Catálogo demonstrativo • Desenvolvido por Foxghost
+    </footer>
+  </main>
+
+  <div class="cart-bar">
+    <div class="cart-info">
+      <span id="qtd-itens">0 itens</span> • Total: <strong id="total-valor">R$ 0,00</strong>
+    </div>
+    <div class="cart-actions">
+      <button class="btn-clear" onclick="limparCarrinho()">Limpar</button>
+      <button class="btn-whatsapp" id="btn-enviar" onclick="enviarWhatsApp()" disabled>Pedir no WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    // Número fictício de demonstração (não existe)
+    const WHATSAPP_LOJA = "5599999990000";
+
+    function criarArteBoloInteiro(titulo, cobertura, massa, detalhe = "#fbbf24") {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#261620"/>
+              <stop offset="100%" stop-color="#3d1c2e"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="340" fill="url(#bg)"/>
+          <ellipse cx="300" cy="244" rx="154" ry="22" fill="#fce7f3" opacity="0.2"/>
+          <rect x="190" y="142" width="220" height="92" rx="16" fill="${massa}"/>
+          <path d="M188 158 Q215 124 242 158 T296 158 T350 158 T412 158 L412 176 Q395 194 380 174 Q360 200 340 172 Q315 198 292 172 Q268 196 244 172 Q218 198 188 174 Z" fill="${cobertura}"/>
+          <circle cx="246" cy="144" r="7" fill="${detalhe}"/>
+          <circle cx="300" cy="136" r="8" fill="${detalhe}"/>
+          <circle cx="354" cy="144" r="7" fill="${detalhe}"/>
+          <text x="300" y="302" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="21" font-weight="bold">${titulo}</text>
+        </svg>
+      `;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.trim());
+    }
+
+    function criarArteFatiaBolo(titulo, massa, recheio, cobertura) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#261620"/>
+              <stop offset="100%" stop-color="#3d1c2e"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="340" fill="url(#bg)"/>
+          <ellipse cx="300" cy="244" rx="140" ry="18" fill="#fce7f3" opacity="0.22"/>
+          <polygon points="205,232 395,232 340,126" fill="${massa}"/>
+          <polygon points="222,204 378,204 356,164 244,164" fill="${recheio}"/>
+          <path d="M332 126 Q356 116 376 136 L342 136 Z" fill="${cobertura}"/>
+          <circle cx="352" cy="122" r="7" fill="#fb7185"/>
+          <text x="300" y="302" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="21" font-weight="bold">${titulo}</text>
+        </svg>
+      `;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.trim());
+    }
+
+    function criarArteBoloVulcao(titulo, cobertura, calda) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#261620"/>
+              <stop offset="100%" stop-color="#3d1c2e"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="340" fill="url(#bg)"/>
+          <ellipse cx="300" cy="244" rx="154" ry="22" fill="#fce7f3" opacity="0.2"/>
+          <polygon points="186,234 414,234 372,134 228,134" fill="${cobertura}"/>
+          <ellipse cx="300" cy="134" rx="72" ry="16" fill="${calda}"/>
+          <path d="M242 138 Q254 188 268 152 Q284 206 300 144 Q318 202 334 150 Q350 186 362 138 Z" fill="${calda}"/>
+          <text x="300" y="302" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="21" font-weight="bold">${titulo}</text>
+        </svg>
+      `;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.trim());
+    }
+
+    const produtos = [
+      {
+        id: 1,
+        nome: "Bolo Vulcão de Chocolate",
+        categoria: "recheados",
+        tag: "Mais pedido",
+        img: criarArteBoloVulcao("VULCAO CHOCOLATE", "#5c2d16", "#3b170c"),
+        desc: "Massa fofinha de cacau, recheio de brigadeiro e calda cremosa de chocolate escorrendo no topo.",
+        preco: 45.00
+      },
+      {
+        id: 2,
+        nome: "Bolo Vulcão de Ninho",
+        categoria: "recheados",
+        tag: "Destaque",
+        img: criarArteBoloVulcao("VULCAO NINHO", "#e6c69c", "#fef9c3"),
+        desc: "Massa branca macia com cobertura e calda farta de leite ninho cremoso.",
+        preco: 48.00
+      },
+      {
+        id: 3,
+        nome: "Bolo de Cenoura com Chocolate",
+        categoria: "caseiros",
+        tag: "Clássico",
+        img: criarArteBoloInteiro("CENOURA CHOCOLATE", "#3b1d14", "#f97316", "#fbbf24"),
+        desc: "Bolo de cenoura fofinho com cobertura brilhante de chocolate ao leite.",
+        preco: 26.00
+      },
+      {
+        id: 4,
+        nome: "Bolo de Milho Cremoso",
+        categoria: "caseiros",
+        tag: "Caseiro",
+        img: criarArteBoloInteiro("MILHO CREMOSO", "#eab308", "#fde68a", "#f59e0b"),
+        desc: "Bolo de milho tradicional, massa úmida, leite condensado, coco e sabor caseiro.",
+        preco: 24.00
+      },
+      {
+        id: 5,
+        nome: "Bolo Red Velvet com Creme",
+        categoria: "recheados",
+        tag: "Especial",
+        img: criarArteBoloInteiro("RED VELVET", "#f8fafc", "#be123c", "#fb7185"),
+        desc: "Massa vermelha aveludada com recheio e cobertura suave de cream cheese e baunilha.",
+        preco: 55.00
+      },
+      {
+        id: 6,
+        nome: "Fatia de Brigadeiro",
+        categoria: "fatias",
+        tag: "Fatia",
+        img: criarArteFatiaBolo("FATIA BRIGADEIRO", "#5c2d16", "#3b170c", "#7c3f22"),
+        desc: "Fatia generosa de bolo de chocolate com camadas de brigadeiro cremoso e granulado.",
+        preco: 14.00
+      }
+    ];
+
+    let carrinho = {};
+    let observer = null;
+
+    function formatarMoeda(valor) {
+      return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function ativarAnimacaoScroll() {
+      if (observer) observer.disconnect();
+
+      const cards = document.querySelectorAll(".card");
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visivel");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      cards.forEach((card, idx) => {
+        card.style.transitionDelay = `${Math.min(idx * 55, 280)}ms`;
+        observer.observe(card);
+      });
+    }
+
+    function renderizarProdutos(lista) {
+      const container = document.getElementById("catalogo");
+      container.innerHTML = lista.map(p => `
+        <article class="card">
+          <div class="card-media">
+            <span class="tag">${p.tag}</span>
+            <img src="${p.img}" alt="${p.nome}" />
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">${p.nome}</h2>
+            <p class="card-desc">${p.desc}</p>
+            <div class="card-footer">
+              <span class="price">${formatarMoeda(p.preco)}</span>
+              <button class="btn-add" onclick="adicionar(${p.id})">+ Adicionar</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      ativarAnimacaoScroll();
+    }
+
+    function filtrar(categoria, botao) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      botao.classList.add("active");
+
+      if (categoria === "todos") {
+        renderizarProdutos(produtos);
+      } else {
+        renderizarProdutos(produtos.filter(p => p.categoria === categoria));
+      }
+    }
+
+    function adicionar(id) {
+      carrinho[id] = (carrinho[id] || 0) + 1;
+      atualizarBarra();
+    }
+
+    function limparCarrinho() {
+      carrinho = {};
+      atualizarBarra();
+    }
+
+    function atualizarBarra() {
+      let totalItens = 0;
+      let totalValor = 0;
+
+      for (const id in carrinho) {
+        const item = produtos.find(p => p.id === Number(id));
+        if (item) {
+          totalItens += carrinho[id];
+          totalValor += item.preco * carrinho[id];
+        }
+      }
+
+      document.getElementById("qtd-itens").textContent = `${totalItens} ${totalItens === 1 ? "item" : "itens"}`;
+      document.getElementById("total-valor").textContent = formatarMoeda(totalValor);
+      document.getElementById("btn-enviar").disabled = totalItens === 0;
+    }
+
+    function enviarWhatsApp() {
+      let linhas = ["Olá! Gostaria de encomendar os seguintes bolos:", ""];
+      let total = 0;
+
+      for (const id in carrinho) {
+        const item = produtos.find(p => p.id === Number(id));
+        const qtd = carrinho[id];
+        const subtotal = item.preco * qtd;
+        total += subtotal;
+        linhas.push(`- ${qtd}x ${item.nome} (${formatarMoeda(subtotal)})`);
+      }
+
+      linhas.push("", `*Total estimado:* ${formatarMoeda(total)}`);
+      const texto = encodeURIComponent(linhas.join("\n"));
+      window.open(`https://wa.me/${WHATSAPP_LOJA}?text=${texto}`, "_blank");
+    }
+
+    renderizarProdutos(produtos);
+  </script>
+</body>
+</html>
